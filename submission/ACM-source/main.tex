@@ -1,0 +1,72 @@
+% REVIEW DRAFT. Confirm the author list, contacts, affiliations, prior publications,
+% contributor approval and AI disclosure. Compile twice with acmart and check PDF accessibility.
+\documentclass[manuscript,review]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\begin{document}
+\title{Generative Towns: Can Two Different Roofs Earn the Same Score?}
+\author{Danvi Simhadri}
+\affiliation{\institution{Purdue University}\department{Department of Computer Graphics Technology}\city{West Lafayette}\state{Indiana}\country{USA}}
+\email{dsimhadr@purdue.edu}
+\author{Jeffery Kesselman}
+\affiliation{\institution{Purdue University}\department{Department of Computer Graphics Technology}\city{West Lafayette}\state{Indiana}\country{USA}}
+% TODO confirm contact email for Jeffery Kesselman
+\author{Nandhini Giri}
+\affiliation{\institution{Purdue University}\department{Department of Computer Graphics Technology}\city{West Lafayette}\state{Indiana}\country{USA}}
+% TODO confirm contact email for Nandhini Giri
+\begin{abstract}
+How much control does a designer have when a generator has already proposed a building? Generative Towns invites visitors to compare seven recorded approaches to building massing, then match one prediction's volume overlap by changing only one wing of a simplified building. A live editor shows the effect of each change on the roofline, the overlap score, and the cells outside the chosen region. A flat wing and a pitched wing can reach the same score while producing different silhouettes and shadows. Visitors decide which to keep and explain what the number leaves out. The two-minute experience brings a question about human control in generative design to a public, shared screen. Recorded predictions and live geometric edits run offline.
+\end{abstract}
+\keywords{interactive 3D modeling, generative design, human--AI interaction, edit locality}
+\maketitle
+\section{A designer's decision}
+A designer sees an attractive proposal for a market hall but wants a lower roof next to its courtyard. A single overlap score cannot specify where to remove volume. If a tool regenerates the building, the designer must inspect the other wings again. Our exhibit asks visitors to make this decision themselves. Which parts would they protect, and what evidence would persuade them that those parts stayed put?
+
+The interaction draws on two ideas. Interfaces for AI-assisted work should let people correct outcomes efficiently \cite{ref1}. Shape programs can expose individual decisions for later editing \cite{ref2}. We combine a deliberately restricted edit with an explicit check of its spatial extent. A second visitor watching the screen can challenge the first visitor's choice without having to learn a modeling package.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{Riverside.png}
+\caption{The Riverside editor. A visitor chooses a building, isolates one region, and adjusts wall height, roof form, and roof rise.}
+\Description{An orange U-shaped Market Hall faces a street near a river and yellow bridge. A control panel shows a 9 metre wall, gabled roof and 3 metre rise. Neighbors appear in neutral colors.}
+\end{figure}
+\section{From model comparison to a design challenge}
+The facilitator opens Model lab and asks which roof the visitor would keep. Dragging one control moves seven recorded views together. The same input appears as a straight extrusion, two decodes of a height predictor, a slope-trained prediction, a typed program, a retrieved example and a latent-set prediction. An L-shaped plan and a U-shaped plan offer different starting points. These are recorded project outputs [3, 4]. The two input plans have no reference building.
+
+The visitor takes the U-shaped challenge. The model's typed program has a recorded three-dimensional intersection over union (IoU) of 0.783 with the initial extruded block. The editor starts a simplified U-shaped block at the same 26 m height. Only the west wing is unlocked. The visitor can lower a wall, change the roof, and adjust the rise. A meter reports overlap against this new block. Coming within 0.020 of the recorded score meets the challenge. The tolerance is a design choice for whole-metre controls.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{Two-roofs.png}
+\caption{Two solutions to the same challenge. Both have input IoU 0.786 to three decimal places. The visitor can compare each with the starting block.}
+\Description{Two views of the same courtyard building. Its west wing has a flat roof on a 13 metre wall at left and a gable with 2 metre rise on a 12 metre wall at right. Other wings remain at 26 metres.}
+\end{figure}
+\section{Why both answers work}
+The U has 63 occupied cells, of which 27 form the west wing. Lowering that wing from 26 m to 13 m removes half the volume of 27 cells. The fraction remaining is 1 minus (27 divided by 126), or approximately 0.786. A symmetric gable rising 2 m above a 12 m wall has the same average height of 13 m. Both designs lie inside the initial envelope, so both have the same IoU. Their skylines differ. The facilitator changes the lighting and asks which roof the visitor prefers and why.
+
+The reference matters. Overlap with the input measures how much the proposal departs from a block. It cannot establish resemblance to an unknown real building. The paired designs make that limitation visible even to someone encountering IoU for the first time.
+
+\section{What runs live}
+The editor represents each of six parcels by a 9 by 9 occupancy grid with 2 m cells. Three vertical strips of the plan store independent wall heights, roof forms and rises. The renderer tessellates each occupied cell into eight roof triangles. To compute IoU, the editor integrates each triangle's height below the original height cap and divides the total common volume by the union volume. Facades, trees, roads and lighting supply visual context and do not enter this calculation.
+
+The comparison control recalls the state at region selection. For each cell it compares nine roof elevations, including the corners and center. The counter reports changes inside and outside the selected strip. For the example in Figure 2, 27 cells change and zero outside cells change. This is a check of the editor's sampled heights. It does not verify arbitrary mesh topology, structural safety or the locality of a learned generator. Outside the challenge, visitors can draw footprints and export an editable town or a single massing mesh.
+
+\section{Relationship to earlier work}
+The MIG 2026 poster program lists the earlier Generative Towns work on editable building massing from footprints \cite{ref3}. The project compares several representations and generation methods \cite{ref4}. This demonstration adds a constrained design task, synchronized inspection of recorded results, an outside-region check and the equal-score example. It transfers the recorded scalar target and a simplified footprint. It does not transfer a predicted operation sequence or run new neural inference. The contribution is an interaction for interrogating a model comparison. We make no claim of measured learning or usability gains.
+
+\section{Exhibition and access}
+One visitor operates a laptop while the presenter and a waiting visitor follow the mirrored display. We budget 30 seconds for comparison, 60 seconds for editing and 30 seconds for discussion and reset. We cap each turn at five minutes. The presenter can drive the controls at a visitor's direction. Keyboard controls, numeric feedback and before-and-after states supplement color. The exhibit needs no network or sound. No participant responses are recorded.
+
+\section{Implementation and AI assistance}
+OpenAI Codex assisted in designing and implementing the Riverside interface, generating automated checks, and drafting this text, diagrams and walkthrough from project materials. The model comparisons are from the earlier project. The numerical example follows directly from the geometry above.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, and Eric Horvitz. 2019. Guidelines for Human-AI Interaction. In Proceedings of CHI 2019, 1--13. \url{https://doi.org/10.1145/3290605.3300233}
+\bibitem{ref2} R. Kenny Jones, Theresa Barton, Xianghao Xu, Kai Wang, Ellen Jiang, Paul Guerrero, Niloy J. Mitra, and Daniel Ritchie. 2020. ShapeAssembly: Learning to Generate Programs for 3D Shape Structure Synthesis. ACM Transactions on Graphics 39, 6. \url{https://doi.org/10.1145/3414685.3417812}
+\bibitem{ref3} Danvi Simhadri, Jeffery Kesselman, and Nandhini Giri. 2026. Generative Towns: Editable 3D Building Massing from Footprints via Typed Carving Programs. MIG 2026 poster session. Conference program, poster 2. \url{https://mail.sgmig.hosting.acm.org/2026/program.htm}
+\bibitem{ref4} Danvi Simhadri. Generative Towns. SDFusion project repository. Accessed December 28, 2026. \url{https://github.com/danvisai/SDFusion}
+\end{thebibliography}
+\end{document}

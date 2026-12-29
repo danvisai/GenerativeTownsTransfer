@@ -1,0 +1,36 @@
+Generative Towns — Riverside
+Silent walkthrough with visual descriptions.
+
+00:00:00   [Silent walkthrough] Generative Towns Can different roofs earn the same score?
+
+00:00:05   The visitor picks a building in a town with six editable parcels.
+
+00:00:09   Market Hall has a U-shaped footprint and three pitched roofs.
+
+00:00:13   Model lab replays seven recorded methods on one 26-metre U-shaped input.
+
+00:00:18   Scrubbing rotates the recorded views together. The methods produce different rooflines.
+
+00:00:23   The typed program scores 0.783 against the input block. This is not accuracy.
+
+00:00:29   The challenge starts with a simplified flat plan at the same height.
+
+00:00:34   Only the west wing can change. The visitor lowers it from 26 to 13 metres.
+
+00:00:39   The flat wing scores 0.786. The target is 0.783, with a tolerance of 0.020.
+
+00:00:44   Before the edit, all three wings are 26 metres tall.
+
+00:00:47   Afterward, 27 cells have changed. Zero changed outside the west wing.
+
+00:00:51   Now the visitor adds a gabled roof.
+
+00:00:54   A 12-metre wall and a 2-metre roof rise give the same 0.786 overlap.
+
+00:00:59   Golden hour changes the shadows. Which roof would you keep?
+
+00:01:03   Visitors can save the town, a building mesh, or an image of the scene.
+
+00:01:07   Reset restores the town for the next visitor.
+
+00:01:10   Two different designs matched the score. The visitor decides what matters.

@@ -1,0 +1,82 @@
+1
+00:00:00,000 --> 00:00:04,960
+[Silent walkthrough] Generative Towns
+Can different roofs earn the same score?
+
+2
+00:00:05,000 --> 00:00:08,960
+The visitor picks a building in a town
+with six editable parcels.
+
+3
+00:00:09,000 --> 00:00:12,960
+Market Hall has a U-shaped footprint
+and three pitched roofs.
+
+4
+00:00:13,000 --> 00:00:17,960
+Model lab replays seven recorded methods
+on one 26-metre U-shaped input.
+
+5
+00:00:18,000 --> 00:00:22,960
+Scrubbing rotates the recorded views together.
+The methods produce different rooflines.
+
+6
+00:00:23,000 --> 00:00:28,960
+The typed program scores 0.783 against
+the input block. This is not accuracy.
+
+7
+00:00:29,000 --> 00:00:33,960
+The challenge starts with a simplified
+flat plan at the same height.
+
+8
+00:00:34,000 --> 00:00:38,960
+Only the west wing can change.
+The visitor lowers it from 26 to 13 metres.
+
+9
+00:00:39,000 --> 00:00:43,960
+The flat wing scores 0.786. The target
+is 0.783, with a tolerance of 0.020.
+
+10
+00:00:44,000 --> 00:00:46,960
+Before the edit, all three wings
+are 26 metres tall.
+
+11
+00:00:47,000 --> 00:00:50,960
+Afterward, 27 cells have changed.
+Zero changed outside the west wing.
+
+12
+00:00:51,000 --> 00:00:53,960
+Now the visitor adds a gabled roof.
+
+13
+00:00:54,000 --> 00:00:58,960
+A 12-metre wall and a 2-metre roof rise
+give the same 0.786 overlap.
+
+14
+00:00:59,000 --> 00:01:02,960
+Golden hour changes the shadows.
+Which roof would you keep?
+
+15
+00:01:03,000 --> 00:01:06,960
+Visitors can save the town, a building
+mesh, or an image of the scene.
+
+16
+00:01:07,000 --> 00:01:09,960
+Reset restores the town for the next visitor.
+
+17
+00:01:10,000 --> 00:01:14,960
+Two different designs matched the score.
+The visitor decides what matters.

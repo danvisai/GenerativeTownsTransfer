@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generative Towns — Riverside</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 14 16 6l13 7-14 8z" fill="#ed642f"/><path d="M2 16l12 7v13L2 29z" fill="#193e3b"/><path d="M16 23l14-8v13l-14 8z" fill="#36716c"/><path d="M20 5l7-4 11 6-7 4z" fill="#f69562"/><path d="M32 13l6-3v12l-6 4z" fill="#193e3b"/></svg>Generative Towns</div>
+  <div class="sep"></div><span class="area">Riverside</span>
+  <nav>
+    <button id="lab" data-icon="lab">Model lab</button>
+    <button id="help" aria-label="Guide" title="Guide" data-icon="help"></button>
+    <div class="sep"></div>
+    <button id="undo" title="Undo (Ctrl + Z)" aria-label="Undo" data-icon="undo"></button>
+    <button id="redo" title="Redo (Ctrl + Y)" aria-label="Redo" data-icon="redo"></button>
+    <button id="reset" title="Reset town" aria-label="Reset town" data-icon="reset"></button>
+    <button id="save" class="primary" data-icon="save">Export</button>
+  </nav>
+</header>
+<main>
+ <div id="scene" tabindex="0" role="application" aria-label="Riverside in 3D. Drag to orbit, scroll to zoom or select a building. Use arrow keys to orbit and plus or minus to zoom."></div>
+ <div id="loading">Building the district…</div>
+ <aside>
+  <div class="row title"><div><div id="parcel" class="eyebrow"></div><h1 id="name"></h1></div>
+  <div class="arrows"><button id="prev" aria-label="Previous building" data-icon="back"></button><button id="next" aria-label="Next building" data-icon="forward"></button></div></div>
+  <div class="section">
+    <div class="row"><h2>Footprint</h2><span id="area"></span></div>
+    <div class="choices" id="shapes"></div>
+    <div id="drawing" hidden><p>Drag to add or erase cells. Each square is 2 × 2 m.</p><div id="grid" role="group" aria-label="Draw footprint"></div><button class="tint" id="done">Done drawing</button></div>
+  </div>
+  <div class="section">
+    <div class="row"><h2>Edit region</h2><span id="regionStatus"></span></div>
+    <div class="seg" id="regions"></div>
+    <div class="row input"><label for="height">Wall height</label><output for="height" id="heightOut"></output></div>
+    <input id="height" type="range" min="3" max="30" step="1">
+    <h2 class="roofLabel">Roof form</h2>
+    <div class="choices" id="roofs"></div>
+    <div class="row input"><label for="rise">Roof rise</label><output for="rise" id="riseOut"></output></div>
+    <input id="rise" type="range" min="0" max="6" step="1">
+  </div>
+  <div class="end">
+    <button class="primary" data-icon="compare" id="compare">Compare changes</button>
+    <div id="note" aria-live="polite">Choose a wing to edit it independently.</div>
+  </div>
+ </aside>
+ <div id="lighting" class="floating">
+  <button id="day" title="Daylight" aria-label="Daylight" data-icon="sun"></button><button id="late" title="Golden hour" aria-label="Golden hour" data-icon="sunset"></button>
+ </div>
+ <div id="camera" class="floating">
+  <button id="full" data-icon="full" title="Full screen" aria-label="Full screen"></button>
+  <div class="rule"></div>
+  <button id="plus" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+  <button id="minus" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+  <div class="rule"></div>
+  <button id="home" data-icon="home" title="Reset camera" aria-label="Reset camera"></button>
+ </div>
+ <div class="floating" id="views">
+  <button id="district" data-icon="district">Town</button>
+  <button id="focus" data-icon="focus">Building</button>
+  <button id="plan" data-icon="plan">Plan</button>
+ </div>
+ <div id="diff" hidden>
+  <div class="seg"><button id="before">Before</button><button id="after">After</button></div>
+  <strong id="diffText"></strong>
+  <button id="closeDiff" aria-label="Close comparison" data-icon="close"></button>
+ </div>
+ <section id="challenge" hidden aria-label="One-wing challenge">
+  <div class="row"><div class="eyebrow">One-wing challenge</div><button id="quit" aria-label="End challenge" data-icon="close"></button></div>
+  <h2>Match the model’s overlap</h2>
+  <figure id="reference"><canvas role="img" aria-label="Recorded typed program prediction" width="256" height="143"></canvas><figcaption>Recorded prediction</figcaption></figure>
+  <p id="aim"></p>
+  <div id="meter"><div id="fill"></div><i></i></div>
+  <div class="row"><span>Input IoU</span><b id="score"></b></div>
+  <p id="feedback" role="status"></p>
+ </section>
+ <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="dialog"><button id="close" class="close" data-icon="close" aria-label="Close"></button><div id="body"></div></dialog>
+<script src="vendor/three.min.js"></script>
+<script src="engine.js"></script><script src="district.js"></script><script src="view.js"></script><script src="app.js"></script>
+<script src="lab.js"></script></body></html>
+

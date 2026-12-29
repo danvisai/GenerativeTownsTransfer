@@ -1,0 +1,6 @@
+# Separate Git repository
+/git-handoff/
+
+# Archives rebuilt by tools/package.py
+/Generative-Towns-CHI-2027.zip
+/Riverside-offline.zip

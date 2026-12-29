@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generative Towns · CHI 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#153d37;font:17px/1.5 'Segoe UI',sans-serif}
+main{max-width:1180px;margin:0 auto;padding:48px 30px}header{font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd6ce;padding-bottom:20px}
+header span{color:#9b421f;font-size:13px;letter-spacing:1.6px}h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.052em;margin:0}h2{letter-spacing:-.7px;line-height:1.15;margin:0 0 16px}
+section{display:grid;grid-template-columns:2fr 3fr;gap:36px;align-items:center;padding:44px 0;border-bottom:1px solid #ccd6ce}
+section+section{align-items:start}video{width:100%;border-radius:16px;background:#133d39;box-shadow:0 10px 42px #1a302925}
+p{color:#426059}a{color:#18574e;font-weight:600;text-underline-offset:4px}
+.launch{display:inline-block;background:#174f44;color:white;border-radius:10px;padding:13px 20px;text-decoration:none}
+a:hover{color:#a44720}.launch:hover{color:white;background:#287262}
+small{display:block;padding-top:8px;color:#4a6860;font-size:14px}
+ul{padding-left:20px;margin:0}li{margin-bottom:10px}footer{padding-top:22px;font-size:15px}
+@media(max-width:850px){section{display:block}main{padding:20px}video,ul{margin-top:24px}}
+</style></head><body><main>
+<header>Generative Towns <span>CHI 2027 &nbsp; / &nbsp; INTERACTIVE DEMOS</span></header>
+<section><div><h1>Can two roofs earn the same score?</h1><p>Explore Riverside, compare seven recorded methods and redesign one wing without disturbing its neighbors.</p>
+<a href="Riverside.html" class="launch">Open the exhibit &nbsp; →</a>
+<small>Offline · Use Chrome or Edge with WebGL 2</small></div>
+<div><video controls playsinline preload="metadata" poster="submission/Riverside.png" src="submission/Walkthrough.mp4" aria-label="Silent walkthrough of Generative Towns"></video>
+<small>75-second walkthrough &nbsp; · &nbsp; <a href="submission/Transcript.txt">Transcript</a> &nbsp; · &nbsp; <a href="submission/Walkthrough.srt" download>Closed captions</a></small></div></section>
+<section><div><h2>Try it in two minutes</h2>
+<p>Open <b>Model lab</b>, choose <b>U · 26 m</b> and start the one-wing challenge. Lower the west wall to 13 m. Then try a gable with a 12 m wall and a 2 m rise.</p>
+<p>Both designs score 0.786. Which would you keep?</p>
+<small>The 3D editor computes geometry locally. Neural predictions come from project recordings. No private weights are included.</small></div>
+<div><h2>Review package</h2>
+<ul><li><a href="SUBMISSION.md">Submission checklist and PCS copy</a> · <a href="https://chi2027.acm.org/authors/interactive-demos/">Official call</a></li>
+<li><a href="output/pdf/Proposal-preview.pdf">Proposal preview</a> · <a href="submission/ACM-source.zip" download>ACM LaTeX source</a> · <a href="submission/Abstract.txt">Abstract</a></li>
+<li><a href="submission/Riverside.png">Promotional still</a> · <a href="output/pdf/Floor-plan.pdf">Floor plan</a> · <a href="submission/Walkthrough.mp4" download>Walkthrough MP4</a></li>
+<li><a href="README.md">Booth guide, optional model setup and evidence notes</a></li></ul>
+<p>Submit by January 21, 2027, Anywhere on Earth. Verify the authors and publication history, compile the ACM source and check accessibility before upload.</p></div></section>
+<footer>Working draft &nbsp; / &nbsp; No material has been submitted to PCS.</footer>
+</main><script>const track=document.querySelector('video').addTextTrack('captions','English','en');
+for(const cue of [[0.0, 4.96, "[Silent walkthrough] Generative Towns\nCan different roofs earn the same score?"], [5.0, 8.96, "The visitor picks a building in a town\nwith six editable parcels."], [9.0, 12.96, "Market Hall has a U-shaped footprint\nand three pitched roofs."], [13.0, 17.96, "Model lab replays seven recorded methods\non one 26-metre U-shaped input."], [18.0, 22.96, "Scrubbing rotates the recorded views together.\nThe methods produce different rooflines."], [23.0, 28.96, "The typed program scores 0.783 against\nthe input block. This is not accuracy."], [29.0, 33.96, "The challenge starts with a simplified\nflat plan at the same height."], [34.0, 38.96, "Only the west wing can change.\nThe visitor lowers it from 26 to 13 metres."], [39.0, 43.96, "The flat wing scores 0.786. The target\nis 0.783, with a tolerance of 0.020."], [44.0, 46.96, "Before the edit, all three wings\nare 26 metres tall."], [47.0, 50.96, "Afterward, 27 cells have changed.\nZero changed outside the west wing."], [51.0, 53.96, "Now the visitor adds a gabled roof."], [54.0, 58.96, "A 12-metre wall and a 2-metre roof rise\ngive the same 0.786 overlap."], [59.0, 62.96, "Golden hour changes the shadows.\nWhich roof would you keep?"], [63.0, 66.96, "Visitors can save the town, a building\nmesh, or an image of the scene."], [67.0, 69.96000000000001, "Reset restores the town for the next visitor."], [70.0, 74.96000000000001, "Two different designs matched the score.\nThe visitor decides what matters."]])track.addCue(new VTTCue(...cue));track.mode='showing';</script></body></html>
